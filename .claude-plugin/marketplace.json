@@ -12,7 +12,7 @@
     {
       "name": "designprint",
       "source": "./",
-      "description": "Print for AI agents. Shows ready-made templates for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets, and opens the one you pick in an editor with your details on it. Also makes business cards in the chat and prints a finished design at an exact size. One link to pay as a guest. Ships within the United States.",
+      "description": "Order real prints from a chat: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Pick a ready-made template and it opens in an editor with your details on it, have a business card made right in the chat, or print a finished design at an exact size. No account and no sign-in: one link to check the proof and pay as a guest. Ships within the United States.",
       "category": "design",
       "homepage": "https://thedesignprint.com"
     }
