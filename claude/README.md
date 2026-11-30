@@ -20,7 +20,7 @@ Delivery is within the United States. Designprint is for physical print, not for
 - One skill that tells Claude how to prepare a print order.
 - One connector to the Designprint server at https://thedesignprint.com/mcp.
 
-It has no scripts and no hooks, so it runs nothing on your computer. The Designprint server receives only what you give for the order: the details to print on a card, or the design to print. When the connector is not connected, the skill has Claude call the same server over HTTPS. Nothing is sent anywhere else.
+It has no scripts and no hooks, so it runs nothing on your computer. The Designprint server receives only what you give for the order: the details to print on a card, or the design to print. Nothing is sent anywhere else.
 
 ## In Claude Code
 

@@ -176,16 +176,47 @@ const files = {
 // Claude's plugin directory accepts only the files Claude Code reads (no other
 // agents' manifests, no scripts, no SVG). claude/ holds exactly those, and is
 // the path submitted to the directory. Never edit claude/ by hand.
-files["claude/.claude-plugin/plugin.json"] = { ...files[".claude-plugin/plugin.json"], mcpServers: "./.mcp.json" };
+const problems = [];
+
+// The directory's automated review warns on manifest fields Claude Code does not
+// read, so the claude/ manifest keeps only known fields (privacyPolicyUrl and
+// icon are listing fields the directory reads).
+{
+  const { displayName: _d, documentationUrl: _doc, supportUrl: _s, termsOfServiceUrl: _t, ...claudeManifest } =
+    files[".claude-plugin/plugin.json"];
+  files["claude/.claude-plugin/plugin.json"] = { ...claudeManifest, mcpServers: "./.mcp.json" };
+}
 files["claude/.mcp.json"] = files["agents/claude/.mcp.json"];
 const copies = {
-  [`claude/skills/${name}/SKILL.md`]: `skills/${name}/SKILL.md`,
   "claude/assets/logo.png": "assets/logo.png",
 };
+
+// The Claude copy of the skill: the connector ships inside the plugin, so the
+// curl fallback is left out. The directory's policy check refuses shell
+// commands that fetch from the network and commands that name a file the
+// plugin ships (assets/logo.png), so no such text may appear in claude/.
+const claudeSkill = (() => {
+  let text = readFileSync(resolve(root, "skills", name, "SKILL.md"), "utf8");
+  const swap = (from, to) => {
+    if (!text.includes(from)) problems.push(`claude skill: expected text not found: ${from.slice(0, 60)}`);
+    text = text.replace(from, to);
+  };
+  swap("Works through the Designprint MCP tools when they are connected, and over plain HTTPS with curl when they are not, with no account and no API key.", "Works through the Designprint tools that come with this plugin, with no account and no API key.");
+  text = text.replace(/\*\*If the Designprint tools are connected\*\*[\s\S]*?(?=Set `channel`)/, () =>
+    "The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.\n\n");
+  text = text.replace(/  `curl -s --data-binary[^\n]*\n/, () =>
+    "  send the file's bytes in a POST to https://thedesignprint.com/v1/logos with its image content type (PNG, JPG or WebP, up to 2 MB). If you cannot, ask the user for a public link to their logo.\n");
+  text = text.replace(/To send HTML over HTTPS[\s\S]*?```bash[\s\S]*?```\n\n/, () => "");
+  swap("Set `channel` to the name of the agent you are running in, for example `claude-code`, `codex` or `cursor`.", "Set `channel` to the name of the app you are running in, for example `claude` or `claude-code`.");
+  swap("Full reference for every input and for the plain REST endpoints: https://thedesignprint.com/skill.md.", "Full reference for every input: https://thedesignprint.com/skill.md.");
+  if (/curl|```bash|logo\.png|npx|wget/.test(text)) problems.push("claude skill still contains a shell command or the logo file name.");
+  return text;
+})();
 // The Claude plugin directory shows this README as the listing's description,
 // so it is written for the person deciding whether to add Designprint: what
 // they can ask for, how ordering works, and what the plugin contains and sends.
 const texts = {
+  [`claude/skills/${name}/SKILL.md`]: claudeSkill,
   "claude/README.md": `# ${displayName}
 
 Print real, physical pieces from a conversation with Claude and have them shipped to you: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets.
@@ -208,7 +239,7 @@ Delivery is within the United States. ${displayName} is for physical print, not 
 - One skill that tells Claude how to prepare a print order.
 - One connector to the ${displayName} server at ${cfg.mcpUrl}.
 
-It has no scripts and no hooks, so it runs nothing on your computer. The ${displayName} server receives only what you give for the order: the details to print on a card, or the design to print. When the connector is not connected, the skill has Claude call the same server over HTTPS. Nothing is sent anywhere else.
+It has no scripts and no hooks, so it runs nothing on your computer. The ${displayName} server receives only what you give for the order: the details to print on a card, or the design to print. Nothing is sent anywhere else.
 
 ## In Claude Code
 
@@ -227,7 +258,6 @@ It has no scripts and no hooks, so it runs nothing on your computer. The ${displ
 };
 
 // Limits the hosts enforce. Checked here so a bad edit fails before it ships.
-const problems = [];
 const limit = (label, text, max) => {
   if (text.length > max) problems.push(`${label} is ${text.length} characters; the limit is ${max}.`);
 };
