@@ -49,7 +49,7 @@ codex plugin add designprint@designprint
 
 **Cursor**
 
-[<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Designprint to Cursor" height="32">](cursor://anysphere.cursor-deeplink/mcp/install?name=designprint&config=eyJ1cmwiOiJodHRwczovL3RoZWRlc2lnbnByaW50LmNvbS9tY3AifQ==)
+[<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Designprint to Cursor" height="32">](https://cursor.com/en/install-mcp?name=designprint&config=eyJ1cmwiOiJodHRwczovL3RoZWRlc2lnbnByaW50LmNvbS9tY3AifQ==)
 
 **Other AI assistants**
 
