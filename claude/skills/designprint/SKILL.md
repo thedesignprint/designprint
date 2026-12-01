@@ -9,7 +9,7 @@ metadata:
 
 # Designprint
 
-Designprint is a print shop you can use on a person's behalf. You prepare the order. The person checks the design and pays from one link. Nothing is printed and nothing is charged until they pay. Delivery is within the United States.
+Designprint is a design and print shop you can use on a person's behalf. You prepare the order. The person checks the design and pays from one link. Nothing is printed and nothing is charged until they pay. Delivery is within the United States.
 
 ## What to do
 

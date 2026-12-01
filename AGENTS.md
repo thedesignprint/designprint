@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository distributes Designprint to AI agents. It holds one skill and a set of small manifest files, one per agent, that all point at the hosted MCP server at `https://thedesignprint.com/mcp`. The server itself lives elsewhere; nothing here runs.
+This repository distributes Designprint, the design and print shop for agents, to AI agents. It holds one skill and a set of small manifest files, one per agent, that all point at the hosted MCP server at `https://thedesignprint.com/mcp`. The server itself lives elsewhere; nothing here runs.
 
 ## How it is put together
 
