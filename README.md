@@ -15,7 +15,7 @@
   <a href="https://thedesignprint.com/mcp"><img src="https://img.shields.io/badge/MCP-thedesignprint.com%2Fmcp-0E1B2C" alt="MCP server"></a>
 </p>
 
-Designprint lets agents and people design and print from Claude, ChatGPT or any AI assistant. We print it and ship it to your door.
+Design and print from **Claude**, **ChatGPT** or any AI assistant. We print it and ship it to your door.
 
 - **Templates** for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. The one you pick opens with your details already on it.
 - **Your own design**, made in the chat or as an image, printed at the exact size you ask for.
@@ -23,15 +23,26 @@ Designprint lets agents and people design and print from Claude, ChatGPT or any 
 - No account or API key needed.
 - Ships within the United States.
 
-## Install
+## Use it in Claude
 
-**Claude** (claude.ai, desktop and mobile)
+<a href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Designprint&connectorUrl=https%3A%2F%2Fthedesignprint.com%2Fmcp"><img src="https://img.shields.io/badge/Add_to_Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude" height="36"></a>
 
-Add a custom connector with this address: `https://thedesignprint.com/mcp`
+Works on claude.ai, the Claude desktop app and Claude mobile.
 
-**ChatGPT**
+1. Click **Add to Claude** above. Claude opens with Designprint filled in.
+2. Click **Add**.
+3. In a chat, ask for what you want printed: *"Show me flyer templates for my bakery."*
 
-Add a connector with this address: `https://thedesignprint.com/mcp`
+Adding it by hand: **Settings → Connectors → Add custom connector**, name it `Designprint` and paste `https://thedesignprint.com/mcp`.
+
+## Use it in ChatGPT
+
+1. In ChatGPT, open **Settings → Apps & Connectors**.
+2. Under **Advanced settings**, turn on **Developer mode**.
+3. Click **Create**, name it `Designprint`, paste `https://thedesignprint.com/mcp` and save.
+4. In a new chat, pick Designprint from the **+** menu and ask: *"Make business cards for me."*
+
+## Other apps
 
 **Claude Code**
 
@@ -51,9 +62,9 @@ codex plugin add designprint@designprint
 
 [<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Designprint to Cursor" height="32">](https://cursor.com/en/install-mcp?name=designprint&config=eyJ1cmwiOiJodHRwczovL3RoZWRlc2lnbnByaW50LmNvbS9tY3AifQ==)
 
-**Other AI assistants**
+**Any other AI assistant**
 
-Add a connector with this address: `https://thedesignprint.com/mcp`
+Add a connector or MCP server with this address: `https://thedesignprint.com/mcp`
 
 ## Tools
 
