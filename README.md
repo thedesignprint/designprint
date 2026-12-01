@@ -1,10 +1,26 @@
-# Designprint
+<p align="center">
+  <a href="https://thedesignprint.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.png">
+      <img src="assets/wordmark-light.png" alt="designprint" width="320">
+    </picture>
+  </a>
+</p>
+
+<p align="center">The design and print shop for your agent.</p>
+
+<p align="center">
+  <a href="https://github.com/thedesignprint/designprint/releases"><img src="https://img.shields.io/github/v/release/thedesignprint/designprint?label=version" alt="Version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="https://thedesignprint.com/mcp"><img src="https://img.shields.io/badge/MCP-thedesignprint.com%2Fmcp-0E1B2C" alt="MCP server"></a>
+</p>
 
 Designprint lets agents and people design and print from Claude, ChatGPT or any AI assistant. We print it and ship it to your door.
 
 - **Templates** for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. The one you pick opens with your details already on it.
 - **Your own design**, made in the chat or as an image, printed at the exact size you ask for.
 - **One link** to check the proof and pay as a guest. Nothing is printed until you pay.
+- No account or API key needed.
 - Ships within the United States.
 
 ## Install
@@ -33,11 +49,28 @@ codex plugin add designprint@designprint
 
 **Cursor**
 
-[Add Designprint to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=designprint&config=eyJ1cmwiOiJodHRwczovL3RoZWRlc2lnbnByaW50LmNvbS9tY3AifQ==)
+[<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Designprint to Cursor" height="32">](cursor://anysphere.cursor-deeplink/mcp/install?name=designprint&config=eyJ1cmwiOiJodHRwczovL3RoZWRlc2lnbnByaW50LmNvbS9tY3AifQ==)
 
 **Other AI assistants**
 
 Add a connector with this address: `https://thedesignprint.com/mcp`
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `show_templates` | Shows print templates to choose from for a product and purpose |
+| `open_template` | Opens the chosen template in the editor with the user's details on it |
+| `print_design` | Prints a design the user already has: a file, an image or HTML made in the chat |
+| `show_card_designs` | Shows business card designs to choose from |
+| `create_business_card` | Designs business cards from details in the chat and returns a link to order |
+| `update_business_card` | Changes a business card |
+| `get_business_card` | Looks at a business card |
+| `check_order` | Checks whether an order was paid and returns its status page |
+
+## Privacy
+
+Designs are made from what you share in the chat, such as the name and details on a business card. Payment and shipping details are entered on the Designprint checkout page, not in the chat. See the [privacy policy](https://thedesignprint.com/privacy).
 
 ## Try it
 
@@ -49,7 +82,8 @@ Add a connector with this address: `https://thedesignprint.com/mcp`
 
 - Website: https://thedesignprint.com
 - Instructions for agents: https://thedesignprint.com/skill.md
-- Contact: https://thedesignprint.com/contact
+- Support and questions: https://thedesignprint.com/contact
+- Security: see [SECURITY.md](SECURITY.md)
 - [Privacy](https://thedesignprint.com/privacy), [terms](https://thedesignprint.com/terms), [refunds](https://thedesignprint.com/refund-policy)
 
 ## License
