@@ -1,6 +1,6 @@
 # Designprint
 
-The design and print shop for your agents. Pick a template or design it in the chat, and Designprint prints it and ships it to your door.
+Designprint lets agents and people design and print from Claude, ChatGPT or any AI assistant. We print it and ship it to your door.
 
 - **Templates** for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. The one you pick opens with your details already on it.
 - **Your own design**, made in the chat or as an image, printed at the exact size you ask for.
