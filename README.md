@@ -37,7 +37,9 @@ Adding it by hand: **Settings → Connectors → Add custom connector**, name it
 
 ## Use it in ChatGPT
 
-1. In ChatGPT, open **Settings → Apps & Connectors**.
+<a href="https://chatgpt.com/#settings/Connectors"><img src="https://img.shields.io/badge/Open_ChatGPT_settings-000000?style=for-the-badge&logo=openai&logoColor=white" alt="Open ChatGPT settings" height="36"></a>
+
+1. Click **Open ChatGPT settings** above, or open **Settings → Apps & Connectors** in ChatGPT.
 2. Under **Advanced settings**, turn on **Developer mode**.
 3. Click **Create**, name it `Designprint`, paste `https://thedesignprint.com/mcp` and save.
 4. In a new chat, pick Designprint from the **+** menu and ask: *"Make business cards for me."*
