@@ -9,6 +9,14 @@ Designprint lets agents and people design and print from Claude, ChatGPT or any 
 
 ## Install
 
+**Claude** (claude.ai, desktop and mobile)
+
+Add a custom connector with this address: `https://thedesignprint.com/mcp`
+
+**ChatGPT**
+
+Add a connector with this address: `https://thedesignprint.com/mcp`
+
 **Claude Code**
 
 ```
@@ -27,14 +35,7 @@ codex plugin add designprint@designprint
 
 [Add Designprint to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=designprint&config=eyJ1cmwiOiJodHRwczovL3RoZWRlc2lnbnByaW50LmNvbS9tY3AifQ==)
 
-**GitHub Copilot CLI**
-
-```
-copilot plugin marketplace add thedesignprint/designprint
-copilot plugin install designprint@designprint
-```
-
-**Claude, ChatGPT and other chat apps**
+**Other AI assistants**
 
 Add a connector with this address: `https://thedesignprint.com/mcp`
 
