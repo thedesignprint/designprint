@@ -17,8 +17,8 @@
 
 Design and print from **Claude**, **ChatGPT** or any AI assistant. We print it and ship it to your door.
 
-- **Templates** for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. The one you pick opens with your details already on it.
-- **Your own design**, made in the chat or as an image, printed at the exact size you ask for.
+- **25,000+ human-curated templates** for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. They load right in your chat, and the one you pick opens with your details already on it.
+- **Or have your agent design one.** Anything made in the chat, or your own image, is printed at the exact size you ask for.
 - **One link** to check the proof and pay as a guest. Nothing is printed until you pay.
 - No account or API key needed.
 - Ships within the United States.
