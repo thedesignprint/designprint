@@ -25,12 +25,12 @@ Design and print from **Claude**, **ChatGPT** or any AI assistant. We print it a
 
 ## Use it in Claude
 
-<a href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Designprint&connectorUrl=https%3A%2F%2Fthedesignprint.com%2Fmcp"><img src="https://img.shields.io/badge/Add_to_Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude" height="36"></a>
+<a href="https://claude.ai/plugins/id/4c1148c5-ddf7-4862-93ee-1604d0ce1301%40anthropic-plugin-directory"><img src="https://img.shields.io/badge/Add_to_Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude" height="36"></a>
 
 Works on claude.ai, the Claude desktop app and Claude mobile.
 
-1. Click **Add to Claude** above. Claude opens with Designprint filled in.
-2. Click **Add**.
+1. Click **Add to Claude** above. It opens Designprint in Claude's plugin directory.
+2. Click **Add**, then **Connect**.
 3. In a chat, ask for what you want printed: *"Show me flyer templates for my bakery."*
 
 Adding it by hand: **Settings → Connectors → Add custom connector**, name it `Designprint` and paste `https://thedesignprint.com/mcp`.
