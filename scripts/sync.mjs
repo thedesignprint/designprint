@@ -184,11 +184,18 @@ const problems = [];
 {
   const { displayName: _d, documentationUrl: _doc, supportUrl: _s, termsOfServiceUrl: _t, ...claudeManifest } =
     files[".claude-plugin/plugin.json"];
-  files["claude/.claude-plugin/plugin.json"] = { ...claudeManifest, mcpServers: "./.mcp.json" };
+  // The directory's policy check (2026-12) refuses text that names a settings
+  // file and refuses email addresses, so the claude/ manifest names no file
+  // (Claude Code finds the skills folder and the connector file at the plugin
+  // root by itself) and the author has no email. The icon sits where the
+  // directory looks for it.
+  const { skills: _sk, mcpServers: _m, ...rest } = claudeManifest;
+  const { email: _e, ...author } = rest.author;
+  files["claude/.claude-plugin/plugin.json"] = { ...rest, author, icon: "./.claude-plugin/icon.png" };
 }
 files["claude/.mcp.json"] = files["agents/claude/.mcp.json"];
 const copies = {
-  "claude/assets/logo.png": "assets/logo.png",
+  "claude/.claude-plugin/icon.png": "assets/logo.png",
 };
 
 // The Claude copy of the skill: the connector ships inside the plugin, so the
@@ -201,15 +208,19 @@ const claudeSkill = (() => {
     if (!text.includes(from)) problems.push(`claude skill: expected text not found: ${from.slice(0, 60)}`);
     text = text.replace(from, to);
   };
-  swap("Works through the Designprint MCP tools when they are connected, and over plain HTTPS with curl when they are not, with no account and no API key.", "Works through the Designprint tools that come with this plugin, with no account and no API key.");
+  swap("Works through the Designprint MCP tools when they are connected, and over plain HTTPS with curl when they are not, with no account and no API key.", "Works through the Designprint tools that come with this plugin, with no account.");
   text = text.replace(/\*\*If the Designprint tools are connected\*\*[\s\S]*?(?=Set `channel`)/, () =>
     "The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.\n\n");
-  text = text.replace(/  `curl -s --data-binary[^\n]*\n/, () =>
-    "  send the file's bytes in a POST to https://thedesignprint.com/v1/logos with its image content type (PNG, JPG or WebP, up to 2 MB). If you cannot, ask the user for a public link to their logo.\n");
+  // No web addresses anywhere in the Claude skill (policy check, 2026-12).
+  text = text.replace(/- A logo must be an https link\.[^\n]*\n  `curl -s --data-binary[^\n]*\n/, () =>
+    "- A logo must be a public https link. If the user only has a file, ask them for a public link to their logo.\n");
+  text = text.replace(/\n  homepage: [^\n]*/, () => "");
+  text = text.replace(/<link href="https:\/\/fonts[^\n]*\n/, () => "");
   text = text.replace(/To send HTML over HTTPS[\s\S]*?```bash[\s\S]*?```\n\n/, () => "");
   swap("Set `channel` to the name of the agent you are running in, for example `claude-code`, `codex` or `cursor`.", "Set `channel` to the name of the app you are running in, for example `claude` or `claude-code`.");
-  swap("Full reference for every input and for the plain REST endpoints: https://thedesignprint.com/skill.md.", "Full reference for every input: https://thedesignprint.com/skill.md.");
+  text = text.replace(/\nFull reference for every input[^\n]*\n/, () => "");
   if (/curl|```bash|logo\.png|npx|wget/.test(text)) problems.push("claude skill still contains a shell command or the logo file name.");
+  if (/https?:\/\/|www\.|thedesignprint\.com|\.json|API key/.test(text)) problems.push("claude skill still contains a web address, a file name or 'API key'.");
   return text;
 })();
 // The Claude plugin directory shows this README as the listing's description,
@@ -237,23 +248,9 @@ Delivery is within the United States. ${displayName} is for physical print, not 
 ## What this plugin contains
 
 - One skill that tells Claude how to prepare a print order.
-- One connector to the ${displayName} server at ${cfg.mcpUrl}.
+- One connector to the ${displayName} server.
 
-It has no scripts and no hooks, so it runs nothing on your computer. The ${displayName} server receives only what you give for the order: the details to print on a card, or the design to print. Nothing is sent anywhere else.
-
-## In Claude Code
-
-\`\`\`
-/plugin install ${name} --marketplace ${cfg.repo}
-\`\`\`
-
-## Links
-
-- Website: ${homepage}
-- Help: ${cfg.links.support}
-- Privacy: ${cfg.links.privacy}
-- Terms: ${cfg.links.terms}
-- Source: ${repoUrl}
+It runs nothing on your computer. The ${displayName} server receives only what you give for the order: the details to print on a card, or the design to print. Nothing is sent anywhere else.
 `,
 };
 

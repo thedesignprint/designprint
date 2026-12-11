@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "designprint",
   "displayName": "Designprint",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Order real prints from a chat: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Pick a ready-made template and it opens in an editor with your details on it, have a business card made right in the chat, or print a finished design at an exact size. No account and no sign-in: one link to check the proof and pay as a guest. Ships within the United States.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

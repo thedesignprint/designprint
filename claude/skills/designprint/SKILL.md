@@ -1,10 +1,9 @@
 ---
 name: designprint
-description: "Make, design and print physical pieces for the user and have them shipped: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Use when the user wants any of these made, designed, printed or ordered, or asks for a physical copy of a design from the conversation. Shows ready-made templates with pictures and opens the one the user picks in an editor with their own details already on it, makes two-sided business cards from a name and contact details, or prints a finished design (HTML or an image) at an exact size, and returns one link where the person pays as a guest. Works through the Designprint tools that come with this plugin, with no account and no API key. Not for on-screen graphics such as social posts, slides or web images. Ships within the United States only."
+description: "Make, design and print physical pieces for the user and have them shipped: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Use when the user wants any of these made, designed, printed or ordered, or asks for a physical copy of a design from the conversation. Shows ready-made templates with pictures and opens the one the user picks in an editor with their own details already on it, makes two-sided business cards from a name and contact details, or prints a finished design (HTML or an image) at an exact size, and returns one link where the person pays as a guest. Works through the Designprint tools that come with this plugin, with no account. Not for on-screen graphics such as social posts, slides or web images. Ships within the United States only."
 license: MIT
 metadata:
   author: designprint
-  homepage: https://thedesignprint.com
 ---
 
 # Designprint
@@ -57,8 +56,7 @@ This is where a new design starts.
 
 Good to know:
 
-- A logo must be an https link. If you only have a file, upload it first and use the link that comes back:
-  send the file's bytes in a POST to https://thedesignprint.com/v1/logos with its image content type (PNG, JPG or WebP, up to 2 MB). If you cannot, ask the user for a public link to their logo.
+- A logo must be a public https link. If the user only has a file, ask them for a public link to their logo.
 - If `warnings` in the result is not empty, tell the user before you send the link. It lists what was adjusted, such as a line too long to print in full.
 - To change anything afterwards, call `update_business_card` with `order` set to the order link, plus only the fields that change. An empty string takes a field off the card. This works until the card is paid for. After `show_card_designs`, use the link of the design the user picked.
 - Call `create_business_card` once per card. Calling it again makes a second card with a different link.
@@ -73,7 +71,6 @@ Good to know:
 <html>
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
   html, body { margin: 0; padding: 0; width: 5in; height: 7in; }
   .sheet { width: 5in; height: 7in; box-sizing: border-box; overflow: hidden;
@@ -121,5 +118,3 @@ To print an image that already exists, pass `image_url` (a public PNG, JPG, WebP
 - `print_design` prints single-sided, one page, 1 to 60 inches on each side.
 - Business cards are 3.5 x 2 inches, printed on both sides, in a set of ready-made designs.
 - Every price comes from the tool results. They can change, so never state one from memory.
-
-Full reference for every input: https://thedesignprint.com/skill.md. Site index for agents: https://thedesignprint.com/llms.txt.

@@ -18,20 +18,6 @@ Delivery is within the United States. Designprint is for physical print, not for
 ## What this plugin contains
 
 - One skill that tells Claude how to prepare a print order.
-- One connector to the Designprint server at https://thedesignprint.com/mcp.
+- One connector to the Designprint server.
 
-It has no scripts and no hooks, so it runs nothing on your computer. The Designprint server receives only what you give for the order: the details to print on a card, or the design to print. Nothing is sent anywhere else.
-
-## In Claude Code
-
-```
-/plugin install designprint --marketplace thedesignprint/designprint
-```
-
-## Links
-
-- Website: https://thedesignprint.com
-- Help: https://thedesignprint.com/contact
-- Privacy: https://thedesignprint.com/terms#privacy
-- Terms: https://thedesignprint.com/terms
-- Source: https://github.com/thedesignprint/designprint
+It runs nothing on your computer. The Designprint server receives only what you give for the order: the details to print on a card, or the design to print. Nothing is sent anywhere else.
