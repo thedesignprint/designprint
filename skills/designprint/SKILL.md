@@ -1,6 +1,6 @@
 ---
 name: designprint
-description: "Make, design and print physical pieces for the user and have them shipped: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Use when the user wants any of these made, designed, printed or ordered, or asks for a physical copy of a design from the conversation. Shows ready-made templates with pictures and opens the one the user picks in an editor with their own details already on it, makes two-sided business cards from a name and contact details, or prints a finished design (HTML or an image) at an exact size, and returns one link where the person pays as a guest. Works through the Designprint MCP tools when they are connected, and over plain HTTPS with curl when they are not, with no account and no API key. Not for on-screen graphics such as social posts, slides or web images. Ships within the United States only."
+description: "Make, design and print physical pieces for the user and have them shipped: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Use when the user wants any of these made, designed, printed or ordered, or asks for a physical copy of a design from the conversation. Shows templates from Designprint's own library, puts the user's details on the one they pick and shows a picture of the design in the chat with a link to the Designprint editor, makes two-sided business cards from a name and contact details, or prints a finished design (HTML or an image) at an exact size, and returns one link where the person pays. Works through the Designprint MCP tools; the user signs in to Designprint once. Not for on-screen graphics such as social posts, slides or web images. Ships within the United States only."
 license: MIT
 metadata:
   author: designprint
@@ -9,13 +9,13 @@ metadata:
 
 # Designprint
 
-Designprint is a design and print shop you can use on a person's behalf. You prepare the order. The person checks the design and pays from one link. Nothing is printed and nothing is charged until they pay. Delivery is within the United States.
+Designprint is a design and print shop you can use on a person's behalf. You prepare the order. The person checks the design and pays from one link. Nothing is printed and nothing is charged until they pay, and no tool call costs anything. The person signs in to Designprint once; their designs and orders are kept in their account. Delivery is within the United States.
 
 ## What to do
 
 | The user wants | Do this |
 | --- | --- |
-| Something made or printed, and has no finished design (a flyer, menu, poster, postcard, brochure, invitation, business card, letterhead, ticket) | Call `show_templates`, let them pick, then call `open_template` with their details (see "Templates"). |
+| Something made or printed, and has no finished design (a flyer, menu, poster, postcard, brochure, invitation, business card, letterhead, ticket) | Call `show_templates`, let them pick, then call `open_template` with their details and show them the picture of their design (see "Templates"). |
 | A business card made right in the chat, with nothing to open (for example on a phone) | Call `show_card_designs` with their details. It shows their card in a set of designs, each with its own order link. |
 | A business card in a card design they named | Call `create_business_card` with their details. You do not design the card. |
 | A change to a card you made | Call `update_business_card`. The card keeps its link. |
@@ -30,21 +30,9 @@ If you have just designed something that is meant to be physical and the user ha
 
 The server is the source of truth. Its tool list, each tool's description and each input schema say what exists right now, and the service adds tools and card designs over time. Where they differ from this page, follow the server. If a tool named here is not in the server's list, use the ones that are.
 
-**If the Designprint tools are connected** (tools named `create_business_card`, `print_design` and so on), call them.
+**If the Designprint tools are connected** (tools named `show_templates`, `create_business_card` and so on), call them. The first time, the user's app asks them to sign in to Designprint once. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.
 
-**If they are not connected**, call the same tools over HTTPS. There is nothing to install and no key:
-
-```bash
-curl -s -X POST https://thedesignprint.com/mcp \
-  -H 'content-type: application/json' \
-  -H 'accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"create_business_card","arguments":{"name":"Ada Lovelace","title":"Engineer","email":"ada@example.com","quantity":250,"channel":"claude-code"}}}'
-```
-
-- Both values in the `accept` header are required. Without them the answer is `406`.
-- Each POST gets one JSON answer. There is no session and no setup call.
-- The answer is in `result`: `content` holds the text to act on (and the proof pictures for cards), `structuredContent` holds the same facts as fields, and `isError` is true when the call failed.
-- To see every tool and its current inputs, send `{"jsonrpc":"2.0","id":1,"method":"tools/list"}` the same way. Read it when you are unsure of a field. Do not guess.
+**If they are not connected**, ask the user to add Designprint as a connector. Its MCP server is https://thedesignprint.com/mcp. They sign in to Designprint once when asked; nothing can be done before that.
 
 Set `channel` to the name of the agent you are running in, for example `claude-code`, `codex` or `cursor`.
 
@@ -52,12 +40,12 @@ Set `channel` to the name of the agent you are running in, for example `claude-c
 
 This is where a new design starts.
 
-1. Call `show_templates` with `product` and a few plain words in `about`, such as "yoga class" or "real estate agent". It returns templates, each with its title, a picture of every side and the texts it holds.
+1. Call `show_templates` with `product` and a few plain words in `about`, such as "yoga class" or "real estate agent". The templates come from Designprint's own library. Each one has its title, a picture of every side and its texts. Every text has a short `id`, the side it is on and what it is for (name, phone, headline and so on). If no template fits the words, the result says so and shows the closest or general ones. Templates can come in different sizes; each one says its size.
 2. If the Designprint gallery is showing in the chat, the user looks and chooses there. Otherwise show the pictures from the result, with each title. Ask which one they like. Do not choose for them, and never say how many templates there are; offer more instead (`page` 2, 3 and so on, or other words in `about`).
 3. Ask for the details the chosen template needs. Never invent one they did not give.
-4. Call `open_template` with the `template_id` and `replacements`: for each text to change, `find` is the template's text copied exactly from the result (same letters, spaces and line breaks) and `text` is the user's own. Texts you leave out stay as the template has them, so tell the user which sample texts are left.
-5. If the result lists texts that were not placed, correct them and call it again.
-6. Give them the link. It opens that template in the Designprint editor with their words on it. They can change anything there, then choose quantity, paper and shipping and pay on the same site.
+4. Call `open_template` with the `template_id`, that template's `size` and `replacements`: one row for each text that should carry the user's details, with the text's `id` and the user's own `text`. For a line they have no value for (no website, no address), send its `id` with an empty `text`: the line and its icon are taken off, so the sample text is not printed.
+5. The result has a picture of the design with the user's details on it: show it. It also lists rows that were not placed, lines that are long and may not fit well, and sample texts still on the design. Fix what is needed and call `open_template` again.
+6. End your reply with: "Want to change anything, or print it?" When they say print, give them the link as "Click here to print". It opens the design in the Designprint editor, where they can still change anything, then choose quantity, paper and shipping and pay.
 
 ## Business cards in the chat
 
@@ -67,12 +55,11 @@ This is where a new design starts.
 4. **If they named a design,** call `create_business_card` with `style` set to it. The tool's input schema lists the designs that exist.
 5. **Every change goes on the chosen card only:** call `update_business_card` with that card's link. The card keeps its link. Tell the user once that they can also edit it themselves at the edit link in the result.
 6. After showing the card and after every change, end your reply with: "Want to change anything, or print it?"
-7. When they say print, or ask about ordering, give them the order link (`orderUrl`) as "Click here to print". It opens checkout with that card, where they choose quantity, paper and shipping and pay as a guest. Quote prices only from the result.
+7. When they say print, or ask about ordering, give them the order link (`orderUrl`) as "Click here to print". It opens checkout with that card, where they choose quantity, paper and shipping and pay. Quote prices only from the result.
 
 Good to know:
 
-- A logo must be an https link. If you only have a file, upload it first and use the link that comes back:
-  `curl -s --data-binary @logo.png -H 'content-type: image/png' https://thedesignprint.com/v1/logos` (PNG, JPG or WebP, up to 2 MB).
+- A logo must be a public https link. If the user only has a file, ask them for a public link to their logo.
 - If `warnings` in the result is not empty, tell the user before you send the link. It lists what was adjusted, such as a line too long to print in full.
 - To change anything afterwards, call `update_business_card` with `order` set to the order link, plus only the fields that change. An empty string takes a field off the card. This works until the card is paid for. After `show_card_designs`, use the link of the design the user picked.
 - Call `create_business_card` once per card. Calling it again makes a second card with a different link.
@@ -114,27 +101,11 @@ Rules that keep the print right:
 
 Common sizes in inches: flyer 8.5 x 11 or 5.5 x 8.5, invitation 5 x 7, small handout 4 x 6, menu 8.5 x 11 or 11 x 17, poster 11 x 17, 18 x 24 or 24 x 36.
 
-To send HTML over HTTPS, build the request with a JSON encoder so the document is escaped correctly:
-
-```bash
-python3 - <<'PY' > print-call.json
-import json
-print(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
-    "name": "print_design",
-    "arguments": {"design_html": open("flyer.html").read(),
-                  "width_in": 5, "height_in": 7, "title": "Market flyer", "channel": "claude-code"}}}))
-PY
-curl -s -X POST https://thedesignprint.com/mcp \
-  -H 'content-type: application/json' \
-  -H 'accept: application/json, text/event-stream' \
-  --data-binary @print-call.json
-```
-
 After the call:
 
 1. Open the proof picture (`previewUrl`) and look at it. If something is cut off or a font did not load, fix the HTML and call `print_design` again.
 2. Tell the user the size and the price per print from the result. It is priced by printed area.
-3. Give them the order link (`checkoutUrl`). They choose a quantity and shipping there and pay as a guest.
+3. Give them the order link (`checkoutUrl`). They choose a quantity and shipping there and pay.
 
 To print an image that already exists, pass `image_url` (a public PNG, JPG, WebP or SVG) with the size. The image is fitted inside the size without stretching or cropping.
 
@@ -152,4 +123,4 @@ To print an image that already exists, pass `image_url` (a public PNG, JPG, WebP
 - Business cards are 3.5 x 2 inches, printed on both sides, in a set of ready-made designs.
 - Every price comes from the tool results. They can change, so never state one from memory.
 
-Full reference for every input and for the plain REST endpoints: https://thedesignprint.com/skill.md. Site index for agents: https://thedesignprint.com/llms.txt.
+Full reference for every input: https://thedesignprint.com/skill.md. Site index for agents: https://thedesignprint.com/llms.txt.

@@ -17,10 +17,10 @@
 
 Design and print from **Claude**, **ChatGPT** or any AI assistant. We print it and ship it to your door.
 
-- **25,000+ human-curated templates** for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. They load right in your chat, and the one you pick opens with your details already on it.
+- **Templates from our own library** for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. They load right in your chat, and you see the one you pick with your details on it before you open it in the editor.
 - **Or have your agent design one.** Anything made in the chat, or your own image, is printed at the exact size you ask for.
-- **One link** to check the proof and pay as a guest. Nothing is printed until you pay.
-- No account or API key needed.
+- **One link** to check the proof and pay. Nothing is printed until you pay.
+- Sign in once; your designs and orders are kept in your account. No API key needed.
 - Ships within the United States.
 
 ## Use it in Claude
@@ -73,7 +73,7 @@ Add a connector or MCP server with this address: `https://thedesignprint.com/mcp
 | Tool | What it does |
 | --- | --- |
 | `show_templates` | Shows print templates to choose from for a product and purpose |
-| `open_template` | Opens the chosen template in the editor with the user's details on it |
+| `open_template` | Puts the user's details on the chosen template: a picture of the design in the chat and a link to the editor |
 | `print_design` | Prints a design the user already has: a file, an image or HTML made in the chat |
 | `show_card_designs` | Shows business card designs to choose from |
 | `create_business_card` | Designs business cards from details in the chat and returns a link to order |
