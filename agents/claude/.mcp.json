@@ -2,7 +2,7 @@
   "mcpServers": {
     "designprint": {
       "type": "http",
-      "url": "https://thedesignprint.com/mcp"
+      "url": "https://thedesignprint.com/mcp/link"
     }
   }
 }

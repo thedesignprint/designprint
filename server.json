@@ -17,7 +17,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://thedesignprint.com/mcp"
+      "url": "https://thedesignprint.com/mcp/link"
     }
   ]
 }

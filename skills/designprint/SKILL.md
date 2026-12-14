@@ -30,9 +30,9 @@ If you have just designed something that is meant to be physical and the user ha
 
 The server is the source of truth. Its tool list, each tool's description and each input schema say what exists right now, and the service adds tools and card designs over time. Where they differ from this page, follow the server. If a tool named here is not in the server's list, use the ones that are.
 
-**If the Designprint tools are connected** (tools named `show_templates`, `create_business_card` and so on), call them. The first time, the user's app asks them to sign in to Designprint once. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.
+**If the Designprint tools are connected** (tools named `show_templates`, `create_business_card` and so on), call them. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can run commands on their computer, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user for a password or a code. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.
 
-**If they are not connected**, ask the user to add Designprint as a connector. Its MCP server is https://thedesignprint.com/mcp. They sign in to Designprint once when asked; nothing can be done before that.
+**If they are not connected**, ask the user to add Designprint as a connector. Its MCP server is https://thedesignprint.com/mcp/link. The first tool call gives a sign-in link (above); nothing can be done before they sign in.
 
 Set `channel` to the name of the agent you are running in, for example `claude-code`, `codex` or `cursor`.
 

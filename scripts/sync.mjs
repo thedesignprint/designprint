@@ -210,7 +210,7 @@ const claudeSkill = (() => {
   };
   swap("Works through the Designprint MCP tools; the user signs in to Designprint once.", "Works through the Designprint tools that come with this plugin; the user signs in to Designprint once.");
   text = text.replace(/\*\*If the Designprint tools are connected\*\*[\s\S]*?(?=Set `channel`)/, () =>
-    "The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.\n\n");
+    "The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user for a password or a code. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.\n\n");
   // No web addresses anywhere in the Claude skill (policy check, 2026-12).
   text = text.replace(/- A logo must be an https link\.[^\n]*\n  `curl -s --data-binary[^\n]*\n/, () =>
     "- A logo must be a public https link. If the user only has a file, ask them for a public link to their logo.\n");

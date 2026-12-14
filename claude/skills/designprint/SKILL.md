@@ -29,7 +29,7 @@ If you have just designed something that is meant to be physical and the user ha
 
 The server is the source of truth. Its tool list, each tool's description and each input schema say what exists right now, and the service adds tools and card designs over time. Where they differ from this page, follow the server. If a tool named here is not in the server's list, use the ones that are.
 
-The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.
+The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user for a password or a code. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.
 
 Set `channel` to the name of the app you are running in, for example `claude` or `claude-code`.
 

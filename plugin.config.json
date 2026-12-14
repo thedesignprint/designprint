@@ -1,11 +1,11 @@
 {
   "name": "designprint",
   "displayName": "Designprint",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "repo": "thedesignprint/designprint",
   "license": "MIT",
   "homepage": "https://thedesignprint.com",
-  "mcpUrl": "https://thedesignprint.com/mcp",
+  "mcpUrl": "https://thedesignprint.com/mcp/link",
   "author": {
     "name": "Designprint",
     "email": "team@thedesignprint.com",
