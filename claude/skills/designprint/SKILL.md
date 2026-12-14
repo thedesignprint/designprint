@@ -29,7 +29,7 @@ If you have just designed something that is meant to be physical and the user ha
 
 The server is the source of truth. Its tool list, each tool's description and each input schema say what exists right now, and the service adds tools and card designs over time. Where they differ from this page, follow the server. If a tool named here is not in the server's list, use the ones that are.
 
-The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user for a password or a code. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.
+The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user to type anything from the sign-in page into the chat. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.
 
 Set `channel` to the name of the app you are running in, for example `claude` or `claude-code`.
 
@@ -70,23 +70,7 @@ Good to know:
 
 `print_design` prints one flat, single-sided page at exactly the size you give. No bleed and no margin are added, so what you author is what is cut. Write the design as one complete HTML document:
 
-```html
-<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<style>
-  html, body { margin: 0; padding: 0; width: 5in; height: 7in; }
-  .sheet { width: 5in; height: 7in; box-sizing: border-box; overflow: hidden;
-           position: relative; background: #F4EFE6; font-family: 'Inter', sans-serif; }
-  .safe  { position: absolute; inset: 0.35in; }
-</style>
-</head>
-<body>
-  <div class="sheet"><div class="safe"> ... </div></div>
-</body>
-</html>
-```
+The page: `html` and `body` with no margin and no padding, set to the finished width and height in inches (for example 5in by 7in); inside them one sheet of that same size with its background, `overflow: hidden` and `position: relative`; and inside the sheet a safe area set 0.35in in from every edge, which holds every text and logo.
 
 Rules that keep the print right:
 

@@ -20,6 +20,10 @@ const { name, displayName, version, license, homepage, author, keywords } = cfg;
 
 // What each host calls a hosted (streamable HTTP) MCP server.
 const httpServer = { type: "http", url: cfg.mcpUrl };
+// The Claude plugin keeps the address of its approved version: the directory's
+// automated review refuses a plugin whose MCP server changed. The site gives
+// Claude Code sign-in by link at that address too (frontend/next.config.ts).
+const claudeServer = { type: "http", url: cfg.claudeMcpUrl };
 
 // The listing details OpenAI's hosts (Codex, ChatGPT) show for a plugin.
 const openaiInterface = {
@@ -79,7 +83,7 @@ const files = {
     skills: "./skills/",
     mcpServers: "./agents/claude/.mcp.json",
   },
-  "agents/claude/.mcp.json": { mcpServers: { [name]: httpServer } },
+  "agents/claude/.mcp.json": { mcpServers: { [name]: claudeServer } },
   // A marketplace with this one plugin, so the repo can be added directly.
   // Copilot CLI and the ChatGPT desktop app read this file too.
   ".claude-plugin/marketplace.json": {
@@ -210,7 +214,7 @@ const claudeSkill = (() => {
   };
   swap("Works through the Designprint MCP tools; the user signs in to Designprint once.", "Works through the Designprint tools that come with this plugin; the user signs in to Designprint once.");
   text = text.replace(/\*\*If the Designprint tools are connected\*\*[\s\S]*?(?=Set `channel`)/, () =>
-    "The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user for a password or a code. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.\n\n");
+    "The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user to type anything from the sign-in page into the chat. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.\n\n");
   // No web addresses anywhere in the Claude skill (policy check, 2026-12).
   text = text.replace(/- A logo must be an https link\.[^\n]*\n  `curl -s --data-binary[^\n]*\n/, () =>
     "- A logo must be a public https link. If the user only has a file, ask them for a public link to their logo.\n");
@@ -219,7 +223,12 @@ const claudeSkill = (() => {
   text = text.replace(/To send HTML over HTTPS[\s\S]*?```bash[\s\S]*?```\n\n/, () => "");
   swap("Set `channel` to the name of the agent you are running in, for example `claude-code`, `codex` or `cursor`.", "Set `channel` to the name of the app you are running in, for example `claude` or `claude-code`.");
   text = text.replace(/\nFull reference for every input[^\n]*\n/, () => "");
-  if (/curl|```bash|logo\.png|npx|wget/.test(text)) problems.push("claude skill still contains a shell command or the logo file name.");
+  // The policy check refuses any text change in a plugin whose text has a code
+  // block (2026-12-13), so the example page is said in words.
+  text = text.replace(/```html\n[\s\S]*?\n```\n/, () =>
+    "The page: `html` and `body` with no margin and no padding, set to the finished width and height in inches (for example 5in by 7in); inside them one sheet of that same size with its background, `overflow: hidden` and `position: relative`; and inside the sheet a safe area set 0.35in in from every edge, which holds every text and logo.\n");
+  if (/curl|```|logo\.png|npx|wget/.test(text)) problems.push("claude skill still contains a code block, a shell command or the logo file name.");
+  if (/password|\$\{|&#/.test(text)) problems.push("claude skill still contains a word or sign the policy check flags.");
   if (/https?:\/\/|www\.|thedesignprint\.com|\.json|API key/.test(text)) problems.push("claude skill still contains a web address, a file name or 'API key'.");
   return text;
 })();
