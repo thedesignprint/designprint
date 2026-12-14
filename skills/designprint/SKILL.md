@@ -15,7 +15,7 @@ Designprint is a design and print shop you can use on a person's behalf. You pre
 
 | The user wants | Do this |
 | --- | --- |
-| Something made or printed, and has no finished design (a flyer, menu, poster, postcard, brochure, invitation, business card, letterhead, ticket) | Call `show_templates`, let them pick, then call `open_template` with their details and show them the picture of their design (see "Templates"). |
+| Something made or printed, and has no finished design (a flyer, menu, poster, postcard, brochure, invitation, business card, letterhead, ticket) | If they gave their details, call `make_design` once with the product, what it is for and the details, and show the picture of their design (see "Templates"). If they want to look through designs first, call `show_templates`, let them pick, then `open_template`. |
 | A business card made right in the chat, with nothing to open (for example on a phone) | Call `show_card_designs` with their details. It shows their card in a set of designs, each with its own order link. |
 | A business card in a card design they named | Call `create_business_card` with their details. You do not design the card. |
 | A change to a card you made | Call `update_business_card`. The card keeps its link. |
@@ -39,6 +39,10 @@ Set `channel` to the name of the agent you are running in, for example `claude-c
 ## Templates
 
 This is where a new design starts.
+
+**The fast way, when the user has given their details:** call `make_design` with `product`, a few words in `about` and `details` (name, title, company, phone, email, website, address, tagline: only what they gave, never invented). It picks the design with a place for those details, puts each one on its line, takes sample contact lines they did not give off, and returns a picture of every side and the editor link. Show the picture (front first) and the link. If it says a detail has no place on this design, say so. For a change, call `make_design` again with the same `template_id` and all the details, changed. For another design, call it with a `template_id` from `other_designs`. Then step 6 below.
+
+**To look through designs first:**
 
 1. Call `show_templates` with `product` and a few plain words in `about`, such as "yoga class" or "real estate agent". The templates come from Designprint's own library. Each one has its title, a picture of every side and its texts. Every text has a short `id`, the side it is on and what it is for (name, phone, headline and so on). If no template fits the words, the result says so and shows the closest or general ones. Templates can come in different sizes; each one says its size.
 2. If the Designprint gallery is showing in the chat, the user looks and chooses there. Otherwise show the pictures from the result, with each title. Ask which one they like. Do not choose for them, and never say how many templates there are; offer more instead (`page` 2, 3 and so on, or other words in `about`).
