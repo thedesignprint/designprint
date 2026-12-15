@@ -1,7 +1,7 @@
 {
   "name": "designprint",
   "displayName": "Designprint",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "repo": "thedesignprint/designprint",
   "license": "MIT",
   "homepage": "https://thedesignprint.com",
@@ -20,9 +20,9 @@
     "icon": "https://thedesignprint.com/favicon-512x512.png"
   },
   "tagline": "Pick a template, see your design with your details in the chat, and order prints.",
-  "description": "Order real prints from a chat: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Pick a template from Designprint's own library and see your design with your details on it right in the chat, then open it in the Designprint editor to change anything. Or have a business card made in the chat, or print a finished design at an exact size. Sign in once; your designs and orders are kept in your account. Nothing is charged until you order and pay. Ships within the United States.",
+  "description": "Order real prints from a chat: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Every design comes from Designprint's own library of ready-made templates: see your design with your details on it right in the chat, then open it in the Designprint editor to change anything. Or print a finished image you already have. Sign in once; your designs and orders are kept in your account. Nothing is charged until you order and pay. Ships within the United States.",
   "shortDescription": "Design and print from chat",
-  "longDescription": "Designprint is the design and print shop for your agents. Ask for business cards, a flyer, a menu, a poster, an invitation and more: your agent shows templates from Designprint's own library, puts your details on the one you pick and shows you your design right in the chat. Open it in the Designprint editor to change anything. Your agent can also make a two-sided business card from your name and contact details, or print a finished design at an exact size. You sign in once, and your designs and orders are kept in your account. Nothing is printed or charged until you pay. Delivery is within the United States.",
+  "longDescription": "Designprint is the design and print shop for your agents. Ask for business cards, a flyer, a menu, a poster, an invitation and more: your agent puts your details on a ready-made template from Designprint's own library and shows you your design right in the chat, or shows you templates to pick from. Open it in the Designprint editor to change anything. Your agent can also print a finished image you already have. You sign in once, and your designs and orders are kept in your account. Nothing is printed or charged until you pay. Delivery is within the United States.",
   "prompts": [
     "Show me business card templates for a real estate agent",
     "I need a flyer for my Saturday market",

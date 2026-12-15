@@ -1,6 +1,6 @@
 ---
 name: designprint
-description: "Make, design and print physical pieces for the user and have them shipped: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Use when the user wants any of these made, designed, printed or ordered, or asks for a physical copy of a design from the conversation. Shows templates from Designprint's own library, puts the user's details on the one they pick and shows a picture of the design in the chat with a link to the Designprint editor, makes two-sided business cards from a name and contact details, or prints a finished design (HTML or an image) at an exact size, and returns one link where the person pays. Works through the Designprint MCP tools; the user signs in to Designprint once. Not for on-screen graphics such as social posts, slides or web images. Ships within the United States only."
+description: "Make, design and print physical pieces for the user and have them shipped: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Use when the user wants any of these made, designed, printed or ordered. Every design comes from Designprint's own library of ready-made templates: it puts the user's details on one and shows a picture of the design in the chat with a link to the Designprint editor, where they change anything and order. It also prints a finished image the user already has. Works through the Designprint MCP tools; the user signs in to Designprint once. Not for on-screen graphics such as social posts, slides or web images. Ships within the United States only."
 license: MIT
 metadata:
   author: designprint
@@ -11,26 +11,22 @@ metadata:
 
 Designprint is a design and print shop you can use on a person's behalf. You prepare the order. The person checks the design and pays from one link. Nothing is printed and nothing is charged until they pay, and no tool call costs anything. The person signs in to Designprint once; their designs and orders are kept in their account. Delivery is within the United States.
 
+Every design comes from Designprint's own library of ready-made templates, for every product, business cards included. Designprint does not print designs drawn in the chat, so do not draw one yourself: put the user's details on a template.
+
 ## What to do
 
 | The user wants | Do this |
 | --- | --- |
-| Something made or printed, and has no finished design (a flyer, menu, poster, postcard, brochure, invitation, business card, letterhead, ticket) | If they gave their details, call `make_design` once with the product, what it is for and the details, and show the picture of their design (see "Templates"). If they want to look through designs first, call `show_templates`, let them pick, then `open_template`. |
-| A business card made right in the chat, with nothing to open (for example on a phone) | Call `show_card_designs` with their details. It shows their card in a set of designs, each with its own order link. |
-| A business card in a card design they named | Call `create_business_card` with their details. You do not design the card. |
-| A change to a card you made | Call `update_business_card`. The card keeps its link. |
-| A design you drew for them in this chat, which they asked for and approved | Author it as HTML at the true print size (see "Designing for print"), then call `print_design`. |
-| A print of a finished image they already have | Call `print_design` with `image_url`. |
-| To see a card as it is now | Call `get_business_card`. |
+| Something made or printed, and has no finished design (business cards, a flyer, menu, poster, postcard, brochure, invitation, letterhead, ticket) | If they gave their details, call `make_design` once with the product, what it is for and the details, and show the picture of their design (see "Templates"). If they want to look through designs first, call `show_templates`, let them pick, then `open_template`. |
+| A change to the design: other words, another style or colors, another size | Call `make_design` or `open_template` again (see "Templates"). Never redraw it yourself. |
+| A print of a finished image they already have | Call `print_design` with `image_url` (see "Printing a finished image"). |
 | To know whether the order went through | Call `check_order`. |
-
-If you have just designed something that is meant to be physical and the user has not said how they will print it, offer once to get a proof and a price. Do not offer for on-screen work.
 
 ## Calling the tools
 
-The server is the source of truth. Its tool list, each tool's description and each input schema say what exists right now, and the service adds tools and card designs over time. Where they differ from this page, follow the server. If a tool named here is not in the server's list, use the ones that are.
+The server is the source of truth. Its tool list, each tool's description and each input schema say what exists right now, and the service adds tools and templates over time. Where they differ from this page, follow the server. If a tool named here is not in the server's list, use the ones that are.
 
-**If the Designprint tools are connected** (tools named `show_templates`, `create_business_card` and so on), call them. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can run commands on their computer, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user for a password or a code. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.
+**If the Designprint tools are connected** (tools named `make_design`, `show_templates` and so on), call them. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can run commands on their computer, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user for a password or a code. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.
 
 **If they are not connected**, ask the user to add Designprint as a connector. Its MCP server is https://thedesignprint.com/mcp/link. The first tool call gives a sign-in link (above); nothing can be done before they sign in.
 
@@ -51,67 +47,15 @@ This is where a new design starts.
 5. The result has a picture of the design with the user's details on it: show it. It also lists rows that were not placed, lines that are long and may not fit well, and sample texts still on the design. Fix what is needed and call `open_template` again.
 6. End your reply with: "Want to change anything, or print it?" When they say print, give them the link as "Click here to print". It opens the design in the Designprint editor, where they can still change anything, then choose quantity, paper and shipping and pay.
 
-## Business cards in the chat
+## Business cards
 
-1. Ask for the person's **name** and at least one way to reach them (phone, email or website). Everything else is optional. Never invent a detail they did not give.
-2. Useful inputs for the card tools: `name`, `title`, `company`, `tagline`, `phone`, `email`, `website`, `address`, `logo_url`, `accent_color` (a hex color, such as their brand color) and `quantity`.
-3. **If they have not chosen a design,** call `show_card_designs`. It makes their card in a set of designs, each with its pictures, its name and its own link. If the Designprint gallery is showing in the chat, the user scrolls and chooses there: do not list the designs again and never show pictures of cards from anywhere else (web images, mockups). Otherwise list each design by name with its link. Ask which design they like, by its name. Do not choose for them, and never say how many designs there are; offer more designs instead.
-4. **If they named a design,** call `create_business_card` with `style` set to it. The tool's input schema lists the designs that exist.
-5. **Every change goes on the chosen card only:** call `update_business_card` with that card's link. The card keeps its link. Tell the user once that they can also edit it themselves at the edit link in the result.
-6. After showing the card and after every change, end your reply with: "Want to change anything, or print it?"
-7. When they say print, or ask about ordering, give them the order link (`orderUrl`) as "Click here to print". It opens checkout with that card, where they choose quantity, paper and shipping and pay. Quote prices only from the result.
+Business cards are made exactly like every other product: `make_design`, or `show_templates` and `open_template`, with `product` set to `business-cards`. Ask for the person's **name** and at least one way to reach them (phone, email or website) if you do not have them; everything else is optional, and never invent a detail they did not give. The front is the side with the person's name: show it first.
 
-Good to know:
+## Printing a finished image
 
-- A logo must be a public https link. If the user only has a file, ask them for a public link to their logo.
-- If `warnings` in the result is not empty, tell the user before you send the link. It lists what was adjusted, such as a line too long to print in full.
-- To change anything afterwards, call `update_business_card` with `order` set to the order link, plus only the fields that change. An empty string takes a field off the card. This works until the card is paid for. After `show_card_designs`, use the link of the design the user picked.
-- Call `create_business_card` once per card. Calling it again makes a second card with a different link.
-- The person can also change the card themselves before paying, so call `get_business_card` before you answer a question about a card you made earlier.
+`print_design` prints a finished image the user already has (a public PNG, JPG, WebP or SVG link, as `image_url`) as one flat, single-sided page at the size you give: `width_in` and `height_in`, each from 1 to 60 inches. The image is fitted inside the size without stretching or cropping. It shows an order page with a price, so call it only once the user says they want to print that image. It does not make or change a design.
 
-## Designing for print
-
-`print_design` prints one flat, single-sided page at exactly the size you give. No bleed and no margin are added, so what you author is what is cut. Write the design as one complete HTML document:
-
-```html
-<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  html, body { margin: 0; padding: 0; width: 5in; height: 7in; }
-  .sheet { width: 5in; height: 7in; box-sizing: border-box; overflow: hidden;
-           position: relative; background: #F4EFE6; font-family: 'Inter', sans-serif; }
-  .safe  { position: absolute; inset: 0.35in; }
-</style>
-</head>
-<body>
-  <div class="sheet"><div class="safe"> ... </div></div>
-</body>
-</html>
-```
-
-Rules that keep the print right:
-
-- **Size everything in real units.** Set `html`, `body` and one wrapper to the finished width and height in inches. Use `in` and `pt` for layout and type. Do not size with `vw`, `vh` or a window width.
-- **Always pass `width_in` and `height_in`**, each from 1 to 60, matching the document.
-- **Keep text and logos at least 0.25 in from every edge.** Backgrounds and color blocks may run to the edge.
-- **One page only.** Only the first page is printed and anything that overflows is left off. Give the wrapper `overflow: hidden` and make the content fit.
-- **Styles go inside the document.** Fonts and images must be public https links (Google Fonts works) or data URIs. The whole document can be up to about 10 MB.
-- **Photos need enough pixels:** about 300 per printed inch, and no less than 150.
-- **One set of styles.** Do not use `@media print`, animations, or scripts that change the layout after the page loads.
-- Body text should be 9 pt or larger. A poster read from across a room needs far larger type than a flyer held in the hand.
-
-Common sizes in inches: flyer 8.5 x 11 or 5.5 x 8.5, invitation 5 x 7, small handout 4 x 6, menu 8.5 x 11 or 11 x 17, poster 11 x 17, 18 x 24 or 24 x 36.
-
-After the call:
-
-1. Open the proof picture (`previewUrl`) and look at it. If something is cut off or a font did not load, fix the HTML and call `print_design` again.
-2. Tell the user the size and the price per print from the result. It is priced by printed area.
-3. Give them the order link (`checkoutUrl`). They choose a quantity and shipping there and pay.
-
-To print an image that already exists, pass `image_url` (a public PNG, JPG, WebP or SVG) with the size. The image is fitted inside the size without stretching or cropping.
+After the call, tell the user the size and the price per print from the result, and give them the order link (`checkoutUrl`). They choose a quantity and shipping there and pay.
 
 ## Finishing the job
 
@@ -124,7 +68,7 @@ To print an image that already exists, pass `image_url` (a public PNG, JPG, WebP
 - Delivery is within the United States only.
 - Physical print only. Do not use this for social posts, slides or web graphics.
 - `print_design` prints single-sided, one page, 1 to 60 inches on each side.
-- Business cards are 3.5 x 2 inches, printed on both sides, in a set of ready-made designs.
+- Business cards come from the template library like every other product; most print on both sides.
 - Every price comes from the tool results. They can change, so never state one from memory.
 
 Full reference for every input: https://thedesignprint.com/skill.md. Site index for agents: https://thedesignprint.com/llms.txt.

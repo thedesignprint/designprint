@@ -18,7 +18,8 @@
 Design and print from **Claude**, **ChatGPT** or any AI assistant. We print it and ship it to your door.
 
 - **Templates from our own library** for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. They load right in your chat, and you see the one you pick with your details on it before you open it in the editor.
-- **Or have your agent design one.** Anything made in the chat, or your own image, is printed at the exact size you ask for.
+- **Your details, on a real design.** Your agent puts your name and details on a template from the library and shows you the result. Change anything in the Designprint editor.
+- **Or print your own image** at the exact size you ask for.
 - **One link** to check the proof and pay. Nothing is printed until you pay.
 - Sign in once; your designs and orders are kept in your account. No API key needed.
 - Ships within the United States.
@@ -72,18 +73,15 @@ Add a connector or MCP server with this address: `https://thedesignprint.com/mcp
 
 | Tool | What it does |
 | --- | --- |
+| `make_design` | Makes the user's design in one step: their details on the best template for what it is for, with a picture and a link to the editor |
 | `show_templates` | Shows print templates to choose from for a product and purpose |
 | `open_template` | Puts the user's details on the chosen template: a picture of the design in the chat and a link to the editor |
-| `print_design` | Prints a design the user already has: a file, an image or HTML made in the chat |
-| `show_card_designs` | Shows business card designs to choose from |
-| `create_business_card` | Designs business cards from details in the chat and returns a link to order |
-| `update_business_card` | Changes a business card |
-| `get_business_card` | Looks at a business card |
+| `print_design` | Prints a finished image the user already has |
 | `check_order` | Checks whether an order was paid and returns its status page |
 
 ## Privacy
 
-Designs are made from what you share in the chat, such as the name and details on a business card. Payment and shipping details are entered on the Designprint checkout page, not in the chat. See the [privacy policy](https://thedesignprint.com/privacy).
+Designs are made from what you share in the chat, such as the name and details to put on a business card. Payment and shipping details are entered on the Designprint checkout page, not in the chat. See the [privacy policy](https://thedesignprint.com/privacy).
 
 ## Try it
 

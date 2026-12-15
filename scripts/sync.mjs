@@ -214,7 +214,7 @@ const claudeSkill = (() => {
   };
   swap("Works through the Designprint MCP tools; the user signs in to Designprint once.", "Works through the Designprint tools that come with this plugin; the user signs in to Designprint once.");
   text = text.replace(/\*\*If the Designprint tools are connected\*\*[\s\S]*?(?=Set `channel`)/, () =>
-    "The Designprint tools come with this plugin (tools named `create_business_card`, `print_design` and so on). Call them directly. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user to type anything from the sign-in page into the chat. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.\n\n");
+    "The Designprint tools come with this plugin (tools named `make_design`, `show_templates` and so on). Call them directly. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user to type anything from the sign-in page into the chat. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.\n\n");
   // No web addresses anywhere in the Claude skill (policy check, 2026-12).
   text = text.replace(/- A logo must be an https link\.[^\n]*\n  `curl -s --data-binary[^\n]*\n/, () =>
     "- A logo must be a public https link. If the user only has a file, ask them for a public link to their logo.\n");
@@ -243,14 +243,14 @@ Print real, physical pieces from a conversation with Claude and have them shippe
 
 ## What you can ask for
 
-- "I need business cards for my bakery." Claude shows templates from ${displayName}'s own library. Claude puts your details on the one you pick and shows you your design right in the chat, and it opens in the ${displayName} editor for any change.
-- "Make me a business card: Sam Lee, baker, 555-010-0199." Claude makes a two-sided card from your details right in the chat and shows you both sides.
-- "Design a flyer for our Saturday market and print it." Claude designs it, and ${displayName} prints that design at the exact size you give.
-- "Print this poster at 18 x 24 inches." A finished design, or an image at a public link, is printed as it is.
+- "I need business cards for my bakery." Claude puts your details on a ready-made template from ${displayName}'s own library and shows you your card right in the chat. It opens in the ${displayName} editor for any change.
+- "Show me flyer templates for our Saturday market." Claude shows templates from the library. You pick one by looking, and Claude puts your details on it.
+- "Make it more modern" or "try another color." Claude switches to another template from the library, and you can change anything yourself in the editor.
+- "Print this poster at 18 x 24 inches." A finished image of your own, at a public link, is printed as it is.
 
 ## How ordering works
 
-You sign in to ${displayName} once, the first time Claude uses it; your designs and orders are kept in your account. Every request comes back with a proof you can look at, the price and one link. On that link you check the proof, choose the paper, quantity and shipping, and pay. Nothing is printed and nothing is charged until you pay. Afterwards you can ask Claude whether your order went through.
+You sign in to ${displayName} once, the first time Claude uses it; your designs and orders are kept in your account. Every design comes back as a picture in the chat and one link. The link opens your design in the ${displayName} editor, where you can still change anything, then choose the paper, quantity and shipping, see the price and pay. Nothing is printed and nothing is charged until you pay. Afterwards you can ask Claude whether your order went through.
 
 Delivery is within the United States. ${displayName} is for physical print, not for on-screen graphics such as social posts or slides.
 
@@ -259,7 +259,7 @@ Delivery is within the United States. ${displayName} is for physical print, not 
 - One skill that tells Claude how to prepare a print order.
 - One connector to the ${displayName} server.
 
-It runs nothing on your computer. The ${displayName} server receives only what you give for the order (the details to print on a card or a template, or the design to print) and knows which ${displayName} account you signed in with. Nothing is sent anywhere else.
+It runs nothing on your computer. The ${displayName} server receives only what you give for the order (the details to put on a template, or the image to print) and knows which ${displayName} account you signed in with. Nothing is sent anywhere else.
 `,
 };
 
