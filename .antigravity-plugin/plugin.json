@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "designprint",
   "displayName": "Designprint",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "description": "Design and order business cards from a chat, for yourself or your whole team. Every design comes from Designprint's own library of 6,000+ business card templates, made by designers: see a few designs with your details already on them, pick one, and every change you ask for is made on that card. Each card comes with a link to change it in the Designprint editor and a link to order it, and you can download it as a PDF or a picture. Sign in once; your designs and orders are kept in your account. Nothing is charged until you order and pay. Designprint makes business cards only.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
