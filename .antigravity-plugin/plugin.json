@@ -2,26 +2,22 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "designprint",
   "displayName": "Designprint",
-  "version": "1.0.15",
-  "description": "Order real prints from a chat: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Every design comes from Designprint's own library of ready-made templates: see your design with your details on it right in the chat, then open it in the Designprint editor to change anything. Or print a finished image you already have. Sign in once; your designs and orders are kept in your account. Nothing is charged until you order and pay. Ships within the United States.",
+  "version": "1.0.16",
+  "description": "Design and order business cards from a chat, for yourself or your whole team. Every design comes from Designprint's own library of 6,000+ business card templates, made by designers: see a few designs with your details already on them, pick one, and every change you ask for is made on that card. Each card comes with a link to change it in the Designprint editor and a link to order it, and you can download it as a PDF or a picture. Sign in once; your designs and orders are kept in your account. Nothing is charged until you order and pay. Designprint makes business cards only. We deliver to the US, Canada, the UK, Europe, Australia and New Zealand.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
-    "Show me business card templates for a real estate agent",
-    "I need a flyer for my Saturday market",
-    "Print this poster at 18 x 24 inches and ship it to me"
+    "Design business cards for my plumbing company",
+    "I need 250 business cards for my bakery",
+    "Make business cards for everyone on my team"
   ],
   "keywords": [
+    "business-cards",
+    "business-card",
     "print",
     "printing",
-    "templates",
-    "business-cards",
-    "flyers",
-    "postcards",
-    "posters",
-    "brochures",
-    "menus",
-    "invitations",
     "design",
+    "templates",
+    "team",
     "mcp"
   ],
   "author": {

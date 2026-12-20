@@ -1,12 +1,12 @@
 # Designprint
 
-Designprint is a design and print shop you can use for the user. Every design comes from its own library of ready-made templates, for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets: it puts the user's details on a template and shows a picture of the design in the chat with a link to the Designprint editor, where they change anything and order. It also prints a finished image the user already has. The user signs in to Designprint once, and gets one link where they check it and pay. Nothing is printed until they pay. Delivery is within the United States.
+Designprint designs and prints business cards, for one person or a whole team. Every design comes from its own library of 6,000+ business card templates, made by designers: it shows a few designs with the user's details already on them, the user picks one, and every change is made on that design. Each made design comes with a link to edit it and a link to order it, and it can be downloaded as a PDF or a picture. The user signs in to Designprint once. Nothing is printed until they pay. Designprint makes business cards only. We deliver to the US, Canada, the UK, Europe, Australia and New Zealand.
 
-- When the user has given their details, call `make_design` with the product, what it is for and the details, and show the picture. To let them look first, call `show_templates`, let them pick from the pictures, then call `open_template` with their details and give them the link.
-- Business cards are made the same way, with the product `business-cards`.
-- Every change (other words, another style, another size) stays on `make_design` or `open_template`. Do not draw a design yourself: Designprint prints its own templates, or a finished image the user already has.
-- For a finished image the user already has, call `print_design` with `image_url`, `width_in` and `height_in`.
-- When the user says they have paid, call `check_order`. The job is finished only when the state is `paid`.
-- Take every price from the tool results. Do not use this for on-screen graphics.
+- Ask for the details to print and the look, then call `design_business_cards`. When the user picks a design, call it again with its `template_id`, its `size` and the same details.
+- Every change stays on that design: call it again with the same `template_id`, and with `design_id` once an answer gives one. Do not draw a design yourself.
+- When they say print or order, give `order_url` as "Click here to print". For a file, call `download_design`: a PDF (`pdf_url`) or a picture of each side (`png_url`, `png_back_url`).
+- For a team, make the design with one person's details, then call `design_business_cards_for_team` with its `template_id`, the shared details and everyone in `people`, and give the team link (`team_url`).
+- When the user says they have paid, call `check_order`. With no link it lists their latest orders, each with a link to order the same cards again (`order_again_url`). The job is finished only when the state is `paid`.
+- Take every price from the order page. Physical cards only.
 
 The `designprint` skill has the full instructions.

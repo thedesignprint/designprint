@@ -7,7 +7,7 @@
   </a>
 </p>
 
-<p align="center">The design and print shop for your agent.</p>
+<p align="center">Business cards, designed and printed, from your agent.</p>
 
 <p align="center">
   <a href="https://github.com/thedesignprint/designprint/releases"><img src="https://img.shields.io/github/v/release/thedesignprint/designprint?label=version" alt="Version"></a>
@@ -15,14 +15,15 @@
   <a href="https://thedesignprint.com/mcp"><img src="https://img.shields.io/badge/MCP-thedesignprint.com%2Fmcp-0E1B2C" alt="MCP server"></a>
 </p>
 
-Design and print from **Claude**, **ChatGPT** or any AI assistant. We print it and ship it to your door.
+Design business cards from **Claude**, **ChatGPT** or your coding agent. We print them and deliver them to your door.
 
-- **Templates from our own library** for business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. They load right in your chat, and you see the one you pick with your details on it before you open it in the editor.
-- **Your details, on a real design.** Your agent puts your name and details on a template from the library and shows you the result. Change anything in the Designprint editor.
-- **Or print your own image** at the exact size you ask for.
-- **One link** to check the proof and pay. Nothing is printed until you pay.
+- **Designs with your details already on them.** Your agent shows you a few designs from Designprint's own library of 6,000+ business card templates, made by designers, each with your name and details on it. Pick one.
+- **Every change stays on your card.** Ask for other words, a photo taken off or another look, and the card you picked changes.
+- **Edit, download or order.** Every card comes with a link to change it in the Designprint editor and a link to order it. Ask for a PDF or a picture of it any time.
+- **For one person or a whole team.** One design, everyone's own details, one order sent to one address.
+- **Order again.** Ask your agent for your orders and order the same cards again from one link.
 - Sign in once; your designs and orders are kept in your account. No API key needed.
-- Ships within the United States.
+- We deliver to the US, Canada, the UK, Europe, Australia and New Zealand. Designprint makes business cards only.
 
 ## Use it in Claude
 
@@ -31,8 +32,8 @@ Design and print from **Claude**, **ChatGPT** or any AI assistant. We print it a
 Works on claude.ai, the Claude desktop app and Claude mobile.
 
 1. Click **Add to Claude** above. It opens Designprint in Claude's plugin directory.
-2. Click **Add**, then **Connect**.
-3. In a chat, ask for what you want printed: *"Show me flyer templates for my bakery."*
+2. Click **Add**, then **Connect**, and sign in to Designprint.
+3. In a chat, ask: *"Design business cards for my bakery."*
 
 Adding it by hand: **Settings → Connectors → Add custom connector**, name it `Designprint` and paste `https://thedesignprint.com/mcp`.
 
@@ -45,7 +46,7 @@ Adding it by hand: **Settings → Connectors → Add custom connector**, name it
 3. Click **Create**, name it `Designprint`, paste `https://thedesignprint.com/mcp` and save.
 4. In a new chat, pick Designprint from the **+** menu and ask: *"Make business cards for me."*
 
-## Other apps
+## Coding agents
 
 **Claude Code**
 
@@ -65,7 +66,7 @@ codex plugin add designprint@designprint
 
 [<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add Designprint to Cursor" height="32">](https://cursor.com/en/install-mcp?name=designprint&config=eyJ1cmwiOiJodHRwczovL3RoZWRlc2lnbnByaW50LmNvbS9tY3AifQ==)
 
-**Any other AI assistant**
+**Copilot, Grok and any other agent**
 
 Add a connector or MCP server with this address: `https://thedesignprint.com/mcp`
 
@@ -73,21 +74,24 @@ Add a connector or MCP server with this address: `https://thedesignprint.com/mcp
 
 | Tool | What it does |
 | --- | --- |
-| `make_design` | Makes the user's design in one step: their details on the best template for what it is for, with a picture and a link to the editor |
-| `show_templates` | Shows print templates to choose from for a product and purpose |
-| `open_template` | Puts the user's details on the chosen template: a picture of the design in the chat and a link to the editor |
-| `print_design` | Prints a finished image the user already has |
-| `check_order` | Checks whether an order was paid and returns its status page |
+| `design_business_cards` | Shows a few designs with the user's details on them, makes the one they pick and makes every change on it. A made design comes with `url` (the editor), `order_url` (the order page), `picture_url` and `picture_back_url` (its pictures). |
+| `design_business_cards_for_team` | Puts everyone's own details on the design they picked and returns one team link (`team_url`), where they check every card and order them all at once. |
+| `download_design` | Makes the card's files: a PDF of every side at its exact size (`pdf_url`), or a picture of each side (`png_url`, `png_back_url`). |
+| `check_order` | Says whether an order was paid. With no link, it lists the user's latest orders, each with a link to order the same cards again (`order_again_url`). |
 
-## Privacy
-
-Designs are made from what you share in the chat, such as the name and details to put on a business card. Payment and shipping details are entered on the Designprint checkout page, not in the chat. See the [privacy policy](https://thedesignprint.com/privacy).
+The live tool list on the server is always the source of truth.
 
 ## Try it
 
-- "Show me flyer templates for my bakery."
-- "Design a poster for our Saturday market and print 20."
-- "Make business cards for me: Sam Lee, baker, (555) 010-0199."
+- "Design business cards for my plumbing company."
+- "Show me something more modern."
+- "Take the photo off the back and print 250."
+- "Send me my card as a PDF."
+- "Make cards for everyone on my team."
+
+## Privacy
+
+Designs are made from what you share in the chat: the name and details to put on your card. Payment and shipping details are entered on the Designprint order page, not in the chat. See the [privacy policy](https://thedesignprint.com/privacy).
 
 ## Links
 

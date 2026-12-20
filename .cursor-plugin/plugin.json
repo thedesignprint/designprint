@@ -1,8 +1,8 @@
 {
   "name": "designprint",
   "displayName": "Designprint",
-  "version": "1.0.15",
-  "description": "Pick a template, see your design with your details in the chat, and order prints.",
+  "version": "1.0.16",
+  "description": "Design business cards in your chat with your details on them, then edit, download or order them.",
   "author": {
     "name": "Designprint",
     "email": "team@thedesignprint.com"
@@ -12,17 +12,13 @@
   "license": "MIT",
   "logo": "assets/logo.png",
   "keywords": [
+    "business-cards",
+    "business-card",
     "print",
     "printing",
-    "templates",
-    "business-cards",
-    "flyers",
-    "postcards",
-    "posters",
-    "brochures",
-    "menus",
-    "invitations",
     "design",
+    "templates",
+    "team",
     "mcp"
   ],
   "category": "integrations",

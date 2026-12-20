@@ -1,23 +1,26 @@
 # Designprint
 
-Print real, physical pieces from a conversation with Claude and have them shipped to you: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets.
+Design business cards in a conversation with Claude, with your own details already on them, and have them printed and delivered.
 
 ## What you can ask for
 
-- "I need business cards for my bakery." Claude puts your details on a ready-made template from Designprint's own library and shows you your card right in the chat. It opens in the Designprint editor for any change.
-- "Show me flyer templates for our Saturday market." Claude shows templates from the library. You pick one by looking, and Claude puts your details on it.
-- "Make it more modern" or "try another color." Claude switches to another template from the library, and you can change anything yourself in the editor.
-- "Print this poster at 18 x 24 inches." A finished image of your own, at a public link, is printed as it is.
+- "I need business cards for my plumbing company." Claude shows you a few designs from Designprint's own library of 6,000+ business card templates, each with your name and details already on it. Pick the one you like.
+- "Change my title to Owner and take the photo off the back." Every change is made on the card you picked.
+- "Show me something more modern." Claude shows other designs, again with your details on them.
+- "Print 250 of these." Claude gives you one link to order your card. There you choose the paper, how many and the shipping, see the price and pay.
+- "Make cards for everyone on my team." One design, everyone's own details, one order sent to one address.
+- "Send me my card as a PDF." Claude gives you a PDF or a picture of your card.
+- "Order my cards again." Claude finds your last orders and gives you a link to order the same cards.
 
 ## How ordering works
 
-You sign in to Designprint once, the first time Claude uses it; your designs and orders are kept in your account. Every design comes back as a picture in the chat and one link. The link opens your design in the Designprint editor, where you can still change anything, then choose the paper, quantity and shipping, see the price and pay. Nothing is printed and nothing is charged until you pay. Afterwards you can ask Claude whether your order went through.
+You sign in to Designprint once, the first time Claude uses it; your designs and orders are kept in your account. Every card comes back as a picture in the chat, with a link to change anything in the Designprint editor and a link to order it. Nothing is printed and nothing is charged until you pay. Afterwards you can ask Claude whether your order went through.
 
-Delivery is within the United States. Designprint is for physical print, not for on-screen graphics such as social posts or slides.
+Designprint makes business cards only. We deliver to the US, Canada, the UK, Europe, Australia and New Zealand.
 
 ## What this plugin contains
 
-- One skill that tells Claude how to prepare a print order.
+- One skill that tells Claude how to design and order business cards.
 - One connector to the Designprint server.
 
-It runs nothing on your computer. The Designprint server receives only what you give for the order (the details to put on a template, or the image to print) and knows which Designprint account you signed in with. Nothing is sent anywhere else.
+It runs nothing on your computer. The Designprint server receives only what you give for your cards (the details to put on them) and knows which Designprint account you signed in with. Nothing is sent anywhere else.

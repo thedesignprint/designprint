@@ -1,7 +1,7 @@
 {
   "name": "designprint",
-  "version": "1.0.15",
-  "description": "Order real prints from a chat: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets. Every design comes from Designprint's own library of ready-made templates: see your design with your details on it right in the chat, then open it in the Designprint editor to change anything. Or print a finished image you already have. Sign in once; your designs and orders are kept in your account. Nothing is charged until you order and pay. Ships within the United States.",
+  "version": "1.0.16",
+  "description": "Design and order business cards from a chat, for yourself or your whole team. Every design comes from Designprint's own library of 6,000+ business card templates, made by designers: see a few designs with your details already on them, pick one, and every change you ask for is made on that card. Each card comes with a link to change it in the Designprint editor and a link to order it, and you can download it as a PDF or a picture. Sign in once; your designs and orders are kept in your account. Nothing is charged until you order and pay. Designprint makes business cards only. We deliver to the US, Canada, the UK, Europe, Australia and New Zealand.",
   "author": {
     "name": "Designprint",
     "email": "team@thedesignprint.com",
@@ -11,25 +11,21 @@
   "repository": "https://github.com/thedesignprint/designprint",
   "license": "MIT",
   "keywords": [
+    "business-cards",
+    "business-card",
     "print",
     "printing",
-    "templates",
-    "business-cards",
-    "flyers",
-    "postcards",
-    "posters",
-    "brochures",
-    "menus",
-    "invitations",
     "design",
+    "templates",
+    "team",
     "mcp"
   ],
   "skills": "./skills/",
   "mcpServers": "./agents/codex/.mcp.json",
   "interface": {
     "displayName": "Designprint",
-    "shortDescription": "Design and print from chat",
-    "longDescription": "Designprint is the design and print shop for your agents. Ask for business cards, a flyer, a menu, a poster, an invitation and more: your agent puts your details on a ready-made template from Designprint's own library and shows you your design right in the chat, or shows you templates to pick from. Open it in the Designprint editor to change anything. Your agent can also print a finished image you already have. You sign in once, and your designs and orders are kept in your account. Nothing is printed or charged until you pay. Delivery is within the United States.",
+    "shortDescription": "Design and order business cards from chat",
+    "longDescription": "Designprint designs and prints business cards, for you or your whole team. Ask your agent for business cards and it shows you a few designs from Designprint's own library of 6,000+ business card templates, each with your name and details already on it. Pick one and ask for any change: every change is made on the card you picked. Then order it from one link, change anything in the Designprint editor, or download it as a PDF or a picture. For a team: one design, everyone's own details, one order sent to one address. To order the same cards again, just ask. You sign in once, and your designs and orders are kept in your account. Nothing is printed or charged until you pay. Designprint makes business cards only. We deliver to the US, Canada, the UK, Europe, Australia and New Zealand.",
     "developerName": "Designprint",
     "category": "Creativity",
     "capabilities": [
@@ -42,9 +38,9 @@
     "privacyPolicyURL": "https://thedesignprint.com/terms#privacy",
     "termsOfServiceURL": "https://thedesignprint.com/terms",
     "defaultPrompt": [
-      "Show me business card templates for a real estate agent",
-      "I need a flyer for my Saturday market",
-      "Print this poster at 18 x 24 inches and ship it to me"
+      "Design business cards for my plumbing company",
+      "I need 250 business cards for my bakery",
+      "Make business cards for everyone on my team"
     ],
     "brandColor": "#0E1B2C",
     "brandColorDark": "#D4784A",

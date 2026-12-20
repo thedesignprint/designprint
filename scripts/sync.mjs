@@ -138,7 +138,8 @@ const files = {
   },
   "agents/cursor/mcp.json": { mcpServers: { [name]: httpServer } },
 
-  // Antigravity. It reads its MCP servers from mcp_config.json at the root.
+  // An agent host that reads this manifest, and its MCP servers from
+  // mcp_config.json at the root.
   ".antigravity-plugin/plugin.json": {
     $schema: "https://antigravity.google/schemas/v1/plugin.json",
     name,
@@ -155,7 +156,8 @@ const files = {
   },
   "mcp_config.json": { mcpServers: { [name]: { serverUrl: cfg.mcpUrl } } },
 
-  // Gemini CLI.
+  // An agent host that reads an extension manifest, with DESIGNPRINT.md as its
+  // context file.
   "gemini-extension.json": {
     name,
     version,
@@ -214,7 +216,7 @@ const claudeSkill = (() => {
   };
   swap("Works through the Designprint MCP tools; the user signs in to Designprint once.", "Works through the Designprint tools that come with this plugin; the user signs in to Designprint once.");
   text = text.replace(/\*\*If the Designprint tools are connected\*\*[\s\S]*?(?=Set `channel`)/, () =>
-    "The Designprint tools come with this plugin (tools named `make_design`, `show_templates` and so on). Call them directly. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user to type anything from the sign-in page into the chat. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.\n\n");
+    "The Designprint tools come with this plugin (tools named `design_business_cards` and so on). Call them directly. The first time, a tool answers with a sign-in link and a short code instead of results: open the link in the user's browser if you can, otherwise give it to them as a link to click; tell them in one short line to sign in and press Connect; then call `wait_for_sign_in`, and when it says they are signed in, repeat the call. Never ask the user to type anything from the sign-in page into the chat. Each tool's input schema lists its current inputs; read it when you are unsure of a field. Do not guess.\n\n");
   // No web addresses anywhere in the Claude skill (policy check, 2026-12).
   text = text.replace(/- A logo must be an https link\.[^\n]*\n  `curl -s --data-binary[^\n]*\n/, () =>
     "- A logo must be a public https link. If the user only has a file, ask them for a public link to their logo.\n");
@@ -239,27 +241,30 @@ const texts = {
   [`claude/skills/${name}/SKILL.md`]: claudeSkill,
   "claude/README.md": `# ${displayName}
 
-Print real, physical pieces from a conversation with Claude and have them shipped to you: business cards, flyers, postcards, posters, brochures, menus, invitations, stationery and tickets.
+Design business cards in a conversation with Claude, with your own details already on them, and have them printed and delivered.
 
 ## What you can ask for
 
-- "I need business cards for my bakery." Claude puts your details on a ready-made template from ${displayName}'s own library and shows you your card right in the chat. It opens in the ${displayName} editor for any change.
-- "Show me flyer templates for our Saturday market." Claude shows templates from the library. You pick one by looking, and Claude puts your details on it.
-- "Make it more modern" or "try another color." Claude switches to another template from the library, and you can change anything yourself in the editor.
-- "Print this poster at 18 x 24 inches." A finished image of your own, at a public link, is printed as it is.
+- "I need business cards for my plumbing company." Claude shows you a few designs from ${displayName}'s own library of ${cfg.librarySize}, each with your name and details already on it. Pick the one you like.
+- "Change my title to Owner and take the photo off the back." Every change is made on the card you picked.
+- "Show me something more modern." Claude shows other designs, again with your details on them.
+- "Print 250 of these." Claude gives you one link to order your card. There you choose the paper, how many and the shipping, see the price and pay.
+- "Make cards for everyone on my team." One design, everyone's own details, one order sent to one address.
+- "Send me my card as a PDF." Claude gives you a PDF or a picture of your card.
+- "Order my cards again." Claude finds your last orders and gives you a link to order the same cards.
 
 ## How ordering works
 
-You sign in to ${displayName} once, the first time Claude uses it; your designs and orders are kept in your account. Every design comes back as a picture in the chat and one link. The link opens your design in the ${displayName} editor, where you can still change anything, then choose the paper, quantity and shipping, see the price and pay. Nothing is printed and nothing is charged until you pay. Afterwards you can ask Claude whether your order went through.
+You sign in to ${displayName} once, the first time Claude uses it; your designs and orders are kept in your account. Every card comes back as a picture in the chat, with a link to change anything in the ${displayName} editor and a link to order it. Nothing is printed and nothing is charged until you pay. Afterwards you can ask Claude whether your order went through.
 
-Delivery is within the United States. ${displayName} is for physical print, not for on-screen graphics such as social posts or slides.
+${displayName} makes business cards only. We deliver to the US, Canada, the UK, Europe, Australia and New Zealand.
 
 ## What this plugin contains
 
-- One skill that tells Claude how to prepare a print order.
+- One skill that tells Claude how to design and order business cards.
 - One connector to the ${displayName} server.
 
-It runs nothing on your computer. The ${displayName} server receives only what you give for the order (the details to put on a template, or the image to print) and knows which ${displayName} account you signed in with. Nothing is sent anywhere else.
+It runs nothing on your computer. The ${displayName} server receives only what you give for your cards (the details to put on them) and knows which ${displayName} account you signed in with. Nothing is sent anywhere else.
 `,
 };
 
@@ -289,6 +294,43 @@ if (!existsSync(skillPath)) {
   if (!description) problems.push("SKILL.md: description is missing.");
   limit("SKILL.md description", description, 1024);
   if (/[<>]/.test(description)) problems.push("SKILL.md description must not contain < or >.");
+}
+
+// The size of the business card library is the one count the texts may say, in
+// exactly the words of cfg.librarySize, once in each text. Every other count of
+// templates or designs (another wording of the same number, a search's count,
+// a page count) stays out.
+{
+  const words = cfg.librarySize;
+  if (words !== "6,000+ business card templates") problems.push("librarySize must read exactly: 6,000+ business card templates");
+  const escaped = words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+");
+  const said = new RegExp(`(?<![\\w,.+])${escaped}\\b`, "g");
+  const otherCount = /\b\d[\d,]*\+?\s+(?:[\w-]+\s+){0,2}?(?:templates|designs|layouts)\b|\b(?:thousands|hundreds)\s+of\s+(?:[\w-]+\s+){0,2}?(?:templates|designs|layouts)\b/i;
+  const read = (path) => (existsSync(resolve(root, path)) ? readFileSync(resolve(root, path), "utf8") : "");
+  const once = {
+    "skills SKILL.md": read(`skills/${name}/SKILL.md`),
+    "README.md": read("README.md"),
+    "DESIGNPRINT.md": read("DESIGNPRINT.md"),
+    "description": cfg.description,
+    "longDescription": cfg.longDescription,
+    "claude/README.md": texts["claude/README.md"],
+    "claude skill": claudeSkill,
+  };
+  const never = {
+    tagline: cfg.tagline,
+    shortDescription: cfg.shortDescription,
+    "registry.description": cfg.registry.description,
+    "prompts": cfg.prompts.join("\n"),
+    "AGENTS.md": read("AGENTS.md"),
+  };
+  for (const [label, text] of Object.entries(once)) {
+    const n = (text.match(said) || []).length;
+    if (n !== 1) problems.push(`${label} says "${words}" ${n} times; it must say it once.`);
+  }
+  for (const [label, text] of Object.entries({ ...once, ...never })) {
+    const m = otherCount.exec(text.replace(said, ""));
+    if (m) problems.push(`${label} holds a count other than "${words}": ${m[0]}`);
+  }
 }
 
 const outputs = Object.entries(files).map(([path, value]) => [path, Buffer.from(JSON.stringify(value, null, 2) + "\n")]);
