@@ -23,7 +23,7 @@ Design business cards from **Claude**, **ChatGPT** or your coding agent. We prin
 - **For one person or a whole team.** One design, everyone's own details, one order sent to one address.
 - **Order again.** Ask your agent for your orders and order the same cards again from one link.
 - Sign in once; your designs and orders are kept in your account. No API key needed.
-- We deliver to the US, Canada, the UK, Europe, Australia and New Zealand. Designprint makes business cards only.
+- Designprint makes business cards only.
 
 ## Use it in Claude
 

@@ -1,7 +1,7 @@
 {
   "name": "designprint",
-  "version": "1.0.16",
-  "description": "Design and order business cards from a chat, for yourself or your whole team. Every design comes from Designprint's own library of 6,000+ business card templates, made by designers: see a few designs with your details already on them, pick one, and every change you ask for is made on that card. Each card comes with a link to change it in the Designprint editor and a link to order it, and you can download it as a PDF or a picture. Sign in once; your designs and orders are kept in your account. Nothing is charged until you order and pay. Designprint makes business cards only. We deliver to the US, Canada, the UK, Europe, Australia and New Zealand.",
+  "version": "1.0.17",
+  "description": "Design and order business cards from a chat, for yourself or your whole team. Every design comes from Designprint's own library of 6,000+ business card templates, made by designers: see a few designs with your details already on them, pick one, and every change you ask for is made on that card. Each card comes with a link to change it in the Designprint editor and a link to order it, and you can download it as a PDF or a picture. Sign in once; your designs and orders are kept in your account. Nothing is charged until you order and pay. Designprint makes business cards only.",
   "author": {
     "name": "Designprint",
     "email": "team@thedesignprint.com",
@@ -25,7 +25,7 @@
   "interface": {
     "displayName": "Designprint",
     "shortDescription": "Design and order business cards from chat",
-    "longDescription": "Designprint designs and prints business cards, for you or your whole team. Ask your agent for business cards and it shows you a few designs from Designprint's own library of 6,000+ business card templates, each with your name and details already on it. Pick one and ask for any change: every change is made on the card you picked. Then order it from one link, change anything in the Designprint editor, or download it as a PDF or a picture. For a team: one design, everyone's own details, one order sent to one address. To order the same cards again, just ask. You sign in once, and your designs and orders are kept in your account. Nothing is printed or charged until you pay. Designprint makes business cards only. We deliver to the US, Canada, the UK, Europe, Australia and New Zealand.",
+    "longDescription": "Designprint designs and prints business cards, for you or your whole team. Ask your agent for business cards and it shows you a few designs from Designprint's own library of 6,000+ business card templates, each with your name and details already on it. Pick one and ask for any change: every change is made on the card you picked. Then order it from one link, change anything in the Designprint editor, or download it as a PDF or a picture. For a team: one design, everyone's own details, one order sent to one address. To order the same cards again, just ask. You sign in once, and your designs and orders are kept in your account. Nothing is printed or charged until you pay. Designprint makes business cards only.",
     "developerName": "Designprint",
     "category": "Creativity",
     "capabilities": [

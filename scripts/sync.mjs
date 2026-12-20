@@ -257,7 +257,7 @@ Design business cards in a conversation with Claude, with your own details alrea
 
 You sign in to ${displayName} once, the first time Claude uses it; your designs and orders are kept in your account. Every card comes back as a picture in the chat, with a link to change anything in the ${displayName} editor and a link to order it. Nothing is printed and nothing is charged until you pay. Afterwards you can ask Claude whether your order went through.
 
-${displayName} makes business cards only. We deliver to the US, Canada, the UK, Europe, Australia and New Zealand.
+${displayName} makes business cards only.
 
 ## What this plugin contains
 
